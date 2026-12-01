@@ -1,17 +1,18 @@
 import Link from "next/link";
+import Image from "next/image";
+import logo from "../../public/brand/rare-village-logo.png";
 
-export function Logo({ href = "/" }: { href?: string }) {
+export function Logo({ href = "/", light = false }: { href?: string; light?: boolean }) {
   return (
-    <Link href={href} className="flex items-center gap-2.5 group" aria-label="Rare Village Giving home">
-      {/* Placeholder mark: three houses, a small village. Swap for the real Rare Village logo. */}
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden>
-        <path d="M3 19 L9 13 L15 19 V27 H3 Z" fill="var(--color-coral)" />
-        <path d="M11 16 L18 9 L25 16 V27 H11 Z" fill="var(--color-plum)" />
-        <path d="M21 20 L25.5 15.5 L30 20 V27 H21 Z" fill="var(--color-sage)" />
-      </svg>
-      <span className="leading-none whitespace-nowrap">
-        <span className="font-serif text-[1.3rem] text-ink">Rare Village</span>
-        <span className="hidden sm:inline ml-1.5 text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ink-faint">Giving</span>
+    <Link href={href} className="flex items-center gap-3" aria-label="Rare Village Giving home">
+      <Image
+        src={logo}
+        alt="Rare Village Foundation"
+        priority
+        className={`h-10 w-auto ${light ? "brightness-0 invert" : ""}`}
+      />
+      <span className={`hidden sm:inline border-l pl-3 text-[0.8rem] font-semibold uppercase tracking-[0.12em] ${light ? "border-white/30 text-white/80" : "border-line text-ink-faint"}`}>
+        Giving
       </span>
     </Link>
   );

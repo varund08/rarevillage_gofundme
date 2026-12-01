@@ -30,12 +30,12 @@ export default async function MilestonesPage({ params }: { params: Promise<{ fun
                   <p className="font-semibold">{m.title}</p>
                   <p className="text-xs text-ink-faint mt-0.5">
                     {m.targetCents > 0 && `At ${formatCents(m.targetCents, { whole: true })}`}
-                    {m.reachedAt && <span className="text-sage font-semibold"> · Reached {formatDate(m.reachedAt)}</span>}
+                    {m.reachedAt && <span className="text-teal font-semibold"> · Reached {formatDate(m.reachedAt)}</span>}
                   </p>
                 </div>
                 <div className="flex gap-2 shrink-0">
                   <form action={toggleMilestone.bind(null, fundId, m.id)}><button className="btn btn-ghost btn-sm">{m.reachedAt ? "Undo" : "Mark reached"}</button></form>
-                  <form action={deleteMilestone.bind(null, fundId, m.id)}><button className="btn btn-ghost btn-sm text-coral-dark" aria-label={`Remove ${m.title}`}>Remove</button></form>
+                  <form action={deleteMilestone.bind(null, fundId, m.id)}><button className="btn btn-ghost btn-sm text-rose-dark" aria-label={`Remove ${m.title}`}>Remove</button></form>
                 </div>
               </div>
             ))}
@@ -47,7 +47,7 @@ export default async function MilestonesPage({ params }: { params: Promise<{ fun
           <div className="card mt-4 p-5"><UpdateForm fundId={fundId} /></div>
           <div className="mt-6 space-y-5">
             {updates.map((u) => (
-              <article key={u.id} className="border-l-2 border-coral/40 pl-4">
+              <article key={u.id} className="border-l-2 border-teal/40 pl-4">
                 <p className="text-xs text-ink-faint">{formatDate(u.createdAt, "long")}</p>
                 <p className="font-semibold">{u.title}</p>
                 <p className="text-sm text-ink-soft mt-1 line-clamp-3">{u.body}</p>

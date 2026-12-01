@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Newsreader, Figtree } from "next/font/google";
+import { Fira_Sans, PT_Sans } from "next/font/google";
 import "./globals.css";
 
-const display = Newsreader({ subsets: ["latin"], variable: "--font-display", style: ["normal", "italic"] });
-const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
+// Rare Village's own type: Fira Sans for headings, PT Sans for body.
+const display = Fira_Sans({ subsets: ["latin"], variable: "--font-display", weight: ["400", "500", "600", "700"], style: ["normal", "italic"] });
+const body = PT_Sans({ subsets: ["latin"], variable: "--font-body", weight: ["400", "700"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   title: { default: "Rare Village Giving", template: "%s · Rare Village Giving" },

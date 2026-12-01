@@ -27,7 +27,7 @@ export default async function AdminFunds({ searchParams }: { searchParams: Promi
           <tbody>
             {funds.map((f) => (
               <tr key={f.id}>
-                <td><Link href={`/admin/funds/${f.id}`} className="font-semibold text-plum hover:underline">{f.name}</Link>{!f.published && <span className="ml-2 text-xs text-ink-faint">(not published)</span>}</td>
+                <td><Link href={`/admin/funds/${f.id}`} className="font-semibold text-navy hover:underline">{f.name}</Link>{!f.published && <span className="ml-2 text-xs text-ink-faint">(not published)</span>}</td>
                 <td className="text-ink-soft">{f.members.map((m) => m.user.name).join(", ")}</td>
                 <td className="text-right">{formatCents(get(f.id, ["DONATION", "REFUND"]))}</td>
                 <td className="text-right">{formatCents(-get(f.id, ["DISBURSEMENT"]))}</td>

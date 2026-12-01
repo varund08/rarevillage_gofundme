@@ -20,6 +20,14 @@ npm run db:seed               # fictional sample families
 npm run dev
 ```
 
+`db:seed` also imports Rare Village's 59 real funds from `prisma/data/` (pulled from rarevillage.org/our-village and the GoFundMe Pro campaign pages on Dec 1, 2026). It brings in each fund's name, goal, logo or photo, and story where one was public. Personal phone numbers and emails were removed from the stories. Two things are not exact yet:
+- **"Raised so far" is approximate.** It's the goal times the percentage shown on rarevillage.org. Before launch, replace it with exact totals from a GoFundMe Pro export.
+- **33 older campaigns had no public story.** Those pages show a short note until the family adds one.
+
+To load only the real funds into an existing database, run `npx tsx prisma/import-rarevillage.ts`. It's safe to re-run.
+
+The three sample families (Lily, Owen, June) are fictional and unpublished. They only exist so the family portal and staff admin have activity to show.
+
 Sample logins (password `village-demo-2026`): `staff@example.org` (admin), `family@example.org` (family with two funds), `applicant@example.org` (has an application waiting for review).
 
 If `STRIPE_SECRET_KEY` is empty and `DEMO_PAYMENTS=true`, the donate button records a fake gift so you can click through the flow. Demo payments are switched off in production builds.
@@ -58,6 +66,7 @@ If `STRIPE_SECRET_KEY` is empty and `DEMO_PAYMENTS=true`, the donate button reco
 - Email: receipts to donors, alerts to families when an invoice is paid, password reset. Suggested provider: Resend or Postmark.
 - Two-factor authentication for staff accounts.
 - Move file storage from Postgres to a private S3 or R2 bucket once volume grows.
-- Use Rare Village's real logo, colors, photos and fiscal sponsorship agreement text. The current agreement text is a placeholder.
+- Replace the placeholder fiscal sponsorship agreement text with Rare Village's real agreement.
+- Replace the approximate "raised so far" figures with exact GoFundMe Pro totals, and collect stories and photos for funds that don't have them.
 - Year-end donor tax statements, recurring monthly gifts, and import of historical GoFundMe data.
 - Fundraising assistant chat and NARA research partnership pages.

@@ -25,8 +25,8 @@ export default async function AdminHome() {
       } />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Raised all time" value={formatCents(allTime._sum.amountCents ?? 0, { whole: true })} />
-        <Stat label={`Raised in ${new Date().getFullYear()}`} value={formatCents(ytd._sum.amountCents ?? 0, { whole: true })} tone="plum" />
-        <Stat label="Held across all funds" value={formatCents(held._sum.amountCents ?? 0, { whole: true })} tone="sage" hint={`${funds} open funds`} />
+        <Stat label={`Raised in ${new Date().getFullYear()}`} value={formatCents(ytd._sum.amountCents ?? 0, { whole: true })} tone="navy" />
+        <Stat label="Held across all funds" value={formatCents(held._sum.amountCents ?? 0, { whole: true })} tone="teal" hint={`${funds} open funds`} />
         <Stat label="Approved, waiting to pay" value={formatCents(approvedToPay._sum.amountCents ?? 0)} tone="honey" hint={`${approvedToPay._count} requests`} />
       </div>
       <div className="mt-8 grid gap-4 md:grid-cols-2">

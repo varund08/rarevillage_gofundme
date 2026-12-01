@@ -32,7 +32,7 @@ export default async function GiftsPage({ params }: { params: Promise<{ fundId: 
                     <p className="font-semibold">{g.donorName}{g.isAnonymous && <span className="ml-2 text-xs font-normal text-ink-faint">(anonymous on page)</span>}</p>
                     <p className="text-xs text-ink-faint">{g.donorEmail}</p>
                   </td>
-                  <td className="whitespace-nowrap font-semibold text-sage">{formatCents(g.amountCents)}</td>
+                  <td className="whitespace-nowrap font-semibold text-teal">{formatCents(g.amountCents)}</td>
                   <td className="text-ink-soft max-w-sm">{g.inHonorOf && <em className="block">In honor of {g.inHonorOf}</em>}{g.message}</td>
                 </tr>
               ))}

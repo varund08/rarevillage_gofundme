@@ -10,7 +10,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     db.disbursement.count({ where: { status: { in: ["SUBMITTED", "APPROVED"] } } }),
     db.application.count({ where: { status: "SUBMITTED" } }),
   ]);
-  const badge = (n: number) => (n ? <span className="ml-2 rounded-full bg-coral px-1.5 py-0.5 text-[0.7rem] font-bold text-white">{n}</span> : null);
+  const badge = (n: number) => (n ? <span className="ml-2 rounded-full bg-rose px-1.5 py-0.5 text-[0.7rem] font-bold text-white">{n}</span> : null);
 
   const nav = (
     <>

@@ -10,16 +10,14 @@ import { formatDate } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const funds = await db.fund.findMany({
-    where: { published: true, status: { not: "CLOSED" } },
-    orderBy: { updatedAt: "desc" },
-    take: 6,
-  });
-  const raised = await raisedByFund(funds.map((f) => f.id));
+  const all = await db.fund.findMany({ where: { published: true, status: { not: "CLOSED" } } });
+  const raised = await raisedByFund(all.map((f) => f.id));
+  // Show the funds with the most momentum on the home page.
+  const funds = [...all].sort((a, b) => (raised.get(b.id) ?? 0) - (raised.get(a.id) ?? 0)).slice(0, 6);
   const total = await db.ledgerEntry.aggregate({ where: { type: { in: ["DONATION", "REFUND"] } }, _sum: { amountCents: true } });
   const familyCount = await db.fund.count({ where: { published: true } });
   // Feature the family with a photo and the most momentum.
-  const featured = [...funds].sort((a, b) => Number(!!b.coverImageId) - Number(!!a.coverImageId) || (raised.get(b.id) ?? 0) - (raised.get(a.id) ?? 0))[0];
+  const featured = [...all].sort((a, b) => Number(!!b.coverImageId && !b.coverIsLogo) - Number(!!a.coverImageId && !a.coverIsLogo) || (raised.get(b.id) ?? 0) - (raised.get(a.id) ?? 0))[0];
   const recentPaid = await db.disbursement.findMany({
     where: { status: "PAID", fund: { published: true } },
     orderBy: { paidAt: "desc" },
@@ -32,17 +30,17 @@ export default async function Home() {
       <section className="mx-auto max-w-6xl px-5 pt-14 pb-20 md:pt-20 grid gap-12 md:grid-cols-[1.1fr_1fr] items-center">
         <div>
           <h1 className="text-[2.6rem] md:text-[3.7rem] leading-[1.04]">
-            Stand beside a family <em className="text-plum">facing the rarest fight</em>.
+            Stand beside a family <em className="text-navy">facing the rarest fight</em>.
           </h1>
           <p className="mt-6 text-lg text-ink-soft leading-relaxed max-w-xl">
-            Every fund here belongs to a family living with a rare diagnosis. Your gift goes straight to their fund, and you can
+            Every fund here belongs to a family fighting a rare disease. Your gift goes straight to their fund, and you can
             see what it pays for, from research to therapies to the costs in between.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/funds" className="btn btn-primary">Find a family to support</Link>
             <Link href="/apply" className="btn btn-ghost">Start a fund for your family</Link>
           </div>
-          <p className="mt-10 text-sm text-ink-soft max-w-md leading-relaxed border-l-2 border-coral/50 pl-4">
+          <p className="mt-10 text-sm text-ink-soft max-w-md leading-relaxed border-l-2 border-teal/50 pl-4">
             Together our village has raised <strong className="text-ink">{formatCents(total._sum.amountCents ?? 0, { whole: true })}</strong> for{" "}
             {familyCount} {familyCount === 1 ? "family" : "families"}. Rare Village keeps none of it.
           </p>
@@ -50,10 +48,10 @@ export default async function Home() {
         {featured && (
           <Link href={`/f/${featured.slug}`} className="group block">
             <div className="relative">
-              <FundCover imageId={featured.coverImageId} name={featured.beneficiaryName} className="aspect-[4/3.4] shadow-[0_30px_60px_-30px_rgba(43,37,48,0.35)]" />
+              <FundCover imageId={featured.coverImageId} isLogo={featured.coverIsLogo} name={featured.beneficiaryName} className="aspect-[4/3.4] shadow-[0_30px_60px_-30px_rgba(43,37,48,0.35)]" />
               <div className="absolute -bottom-8 left-5 right-5 md:-left-8 md:right-10 rounded-2xl bg-white/95 backdrop-blur p-5 shadow-[0_20px_40px_-24px_rgba(43,37,48,0.4)]">
-                <p className="text-xs text-ink-faint">Meet {featured.beneficiaryName} · {featured.diagnosis}</p>
-                <p className="mt-1 font-serif text-lg leading-snug line-clamp-2 group-hover:text-plum">{featured.tagline || featured.name}</p>
+                <p className="font-serif text-lg font-semibold text-navy group-hover:text-teal">{featured.name}</p>
+                {featured.tagline && <p className="mt-1 text-sm text-ink-soft leading-snug line-clamp-2">{featured.tagline}</p>}
                 <div className="mt-3"><ProgressBar value={raised.get(featured.id) ?? 0} max={featured.goalCents} size="sm" /></div>
               </div>
             </div>
@@ -68,7 +66,7 @@ export default async function Home() {
               <h2 className="text-3xl">Families in our village</h2>
               <p className="mt-2 text-ink-soft">Each one is building hope, one gift and one milestone at a time.</p>
             </div>
-            <Link href="/funds" className="hidden sm:inline text-sm font-semibold text-plum hover:underline">See all families</Link>
+            <Link href="/funds" className="hidden sm:inline text-sm font-semibold text-navy hover:underline">See all families</Link>
           </div>
           {funds.length === 0 ? (
             <p className="mt-10 text-ink-soft">The first family pages are on their way.</p>
@@ -88,7 +86,7 @@ export default async function Home() {
             invoice, a therapy bill or travel to a specialist, they send it to us and we pay it from their fund. Each payment is
             listed on their page.
           </p>
-          <Link href="/how-it-works" className="mt-6 inline-block text-sm font-semibold text-plum hover:underline">How it works</Link>
+          <Link href="/how-it-works" className="mt-6 inline-block text-sm font-semibold text-navy hover:underline">How it works</Link>
         </div>
         <div className="card p-2">
           <p className="px-4 pt-3 pb-2 text-sm text-ink-soft">Recently paid from family funds</p>
@@ -100,7 +98,7 @@ export default async function Home() {
                 <li key={d.id} className="flex items-center justify-between gap-4 px-4 py-3.5">
                   <div className="min-w-0">
                     <p className="font-semibold">{d.category}</p>
-                    <Link href={`/f/${d.fund.slug}`} className="text-sm text-ink-soft hover:text-plum truncate block">{d.fund.name}</Link>
+                    <Link href={`/f/${d.fund.slug}`} className="text-sm text-ink-soft hover:text-navy truncate block">{d.fund.name}</Link>
                   </div>
                   <div className="text-right shrink-0">
                     <p className="font-semibold">{formatCents(d.amountCents, { whole: true })}</p>
@@ -114,16 +112,16 @@ export default async function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pb-20">
-        <div className="rounded-[28px] bg-plum text-white px-8 py-12 md:px-14 md:py-14 grid gap-8 md:grid-cols-[1.5fr_1fr] items-center">
+        <div className="rounded-[28px] bg-navy text-white px-8 py-12 md:px-14 md:py-14 grid gap-8 md:grid-cols-[1.5fr_1fr] items-center">
           <div>
-            <h2 className="text-3xl md:text-4xl">Just got a diagnosis no one has heard of?</h2>
+            <h2 className="text-3xl md:text-4xl text-white">Just got a diagnosis no one has heard of?</h2>
             <p className="mt-4 text-white/80 leading-relaxed max-w-xl">
               Rare Village can be your family's fiscal sponsor. You get a fundraising page, tax-deductible giving for your
               donors, and someone on our team to help with the paperwork.
             </p>
           </div>
           <div className="md:text-right">
-            <Link href="/apply" className="btn bg-white text-plum hover:bg-plum-soft">Apply for a fund</Link>
+            <Link href="/apply" className="btn bg-white text-navy hover:bg-navy-soft">Apply for a fund</Link>
           </div>
         </div>
       </section>

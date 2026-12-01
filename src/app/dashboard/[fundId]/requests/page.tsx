@@ -35,12 +35,12 @@ export default async function RequestsPage({ params }: { params: Promise<{ fundI
                       <td>
                         <p className="font-semibold">{d.payee}</p>
                         <p className="text-xs text-ink-faint">{d.type === "INVOICE" ? "Invoice" : "Reimbursement"} · {d.category}</p>
-                        {d.status === "PAID" && d.paidAt && <p className="text-xs text-sage mt-0.5">Paid {formatDate(d.paidAt)}{d.paymentRef ? ` · ref ${d.paymentRef}` : ""}</p>}
-                        {d.status === "DECLINED" && d.reviewNote && <p className="text-xs text-coral-dark mt-0.5">{d.reviewNote}</p>}
+                        {d.status === "PAID" && d.paidAt && <p className="text-xs text-teal mt-0.5">Paid {formatDate(d.paidAt)}{d.paymentRef ? ` · ref ${d.paymentRef}` : ""}</p>}
+                        {d.status === "DECLINED" && d.reviewNote && <p className="text-xs text-rose-dark mt-0.5">{d.reviewNote}</p>}
                       </td>
                       <td className="whitespace-nowrap font-semibold">{formatCents(d.amountCents)}</td>
                       <td><StatusPill status={d.status} /></td>
-                      <td>{d.documents.map((f) => <a key={f.id} href={`/api/files/${f.id}`} target="_blank" className="text-plum hover:underline text-xs">View</a>)}</td>
+                      <td>{d.documents.map((f) => <a key={f.id} href={`/api/files/${f.id}`} target="_blank" className="text-navy hover:underline text-xs">View</a>)}</td>
                     </tr>
                   ))}
                 </tbody>

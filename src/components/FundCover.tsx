@@ -25,13 +25,24 @@ export function FundCover({
   name,
   className,
   rounded = true,
+  isLogo = false,
 }: {
   imageId: string | null;
+  isLogo?: boolean;
   name: string;
   className?: string;
   rounded?: boolean;
 }) {
   const radius = rounded && "rounded-[var(--radius-card)]";
+  if (imageId && isLogo) {
+    // Most funds have a logo, not a photo: show it whole, centered on white.
+    return (
+      <div className={cn("flex items-center justify-center bg-white border border-line p-5 md:p-8", radius, className)}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/api/files/${imageId}`} alt={`${name} logo`} className="max-h-full max-w-full object-contain" />
+      </div>
+    );
+  }
   if (imageId) {
     return (
       // eslint-disable-next-line @next/next/no-img-element

@@ -62,8 +62,8 @@ export function PageTitle({ title, sub, action }: { title: string; sub?: React.R
   );
 }
 
-export function Stat({ label, value, tone, hint }: { label: string; value: string; tone?: "sage" | "plum" | "honey"; hint?: string }) {
-  const color = tone === "sage" ? "text-sage" : tone === "plum" ? "text-plum" : tone === "honey" ? "text-honey" : "text-ink";
+export function Stat({ label, value, tone, hint }: { label: string; value: string; tone?: "teal" | "navy" | "honey"; hint?: string }) {
+  const color = tone === "teal" ? "text-teal" : tone === "navy" ? "text-navy" : tone === "honey" ? "text-honey" : "text-ink";
   return (
     <div className="card p-5">
       <p className="text-sm text-ink-soft">{label}</p>

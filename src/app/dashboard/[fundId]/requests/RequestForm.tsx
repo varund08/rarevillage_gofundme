@@ -56,11 +56,11 @@ export function RequestForm({ fundId }: { fundId: string }) {
         <textarea name="description" required maxLength={2000} className="input" placeholder="A sentence or two is plenty." /></label>
       <label className="block"><span className="field-label">{type === "INVOICE" ? "Invoice" : "Receipt"}</span>
         <input name="document" type="file" required accept="application/pdf,image/png,image/jpeg,image/webp"
-          className="block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-plum-soft file:px-4 file:py-2 file:font-semibold file:text-plum" />
+          className="block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-navy-soft file:px-4 file:py-2 file:font-semibold file:text-navy" />
         <span className="field-hint block">PDF or photo, up to 10 MB. Only your family and Rare Village staff can see it.</span>
       </label>
       <FormMessage state={state} />
-      <SubmitButton className="btn btn-plum" pendingText="Sending…">Send to Rare Village</SubmitButton>
+      <SubmitButton className="btn btn-navy" pendingText="Sending…">Send to Rare Village</SubmitButton>
     </form>
   );
 }

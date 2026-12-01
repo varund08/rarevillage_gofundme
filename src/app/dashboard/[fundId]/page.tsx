@@ -28,7 +28,7 @@ export default async function FundOverview({ params }: { params: Promise<{ fundI
         action={
           <div className="flex gap-2">
             <Link href={`/f/${fund.slug}`} className="btn btn-ghost btn-sm">View page</Link>
-            <Link href={`/dashboard/${fundId}/requests`} className="btn btn-plum btn-sm">Submit an invoice</Link>
+            <Link href={`/dashboard/${fundId}/requests`} className="btn btn-navy btn-sm">Submit an invoice</Link>
           </div>
         }
       />
@@ -42,7 +42,7 @@ export default async function FundOverview({ params }: { params: Promise<{ fundI
       <section className="card p-6 md:p-8 grid gap-8 md:grid-cols-[1fr_1.25fr] items-center">
         <div>
           <p className="text-ink-soft">Available in your fund right now</p>
-          <p className="mt-1 font-serif text-5xl md:text-6xl text-sage leading-none">{formatCents(t.balanceCents)}</p>
+          <p className="mt-1 font-serif text-5xl md:text-6xl text-teal leading-none">{formatCents(t.balanceCents)}</p>
           <p className="mt-4 text-sm text-ink-soft leading-relaxed max-w-sm">
             Of the {formatCents(t.raisedCents)} raised from {t.donorCount} {t.donorCount === 1 ? "gift" : "gifts"},{" "}
             {formatCents(t.spentCents)} has been paid out
@@ -54,9 +54,9 @@ export default async function FundOverview({ params }: { params: Promise<{ fundI
             const total = Math.max(t.raisedCents + Math.max(t.adjustmentsCents, 0), 1);
             const avail = Math.max(t.balanceCents - t.pendingCents, 0);
             const parts = [
-              { label: "Paid out", cents: t.spentCents, color: "bg-plum" },
+              { label: "Paid out", cents: t.spentCents, color: "bg-navy" },
               { label: "Waiting on review", cents: Math.min(t.pendingCents, Math.max(t.balanceCents, 0)), color: "bg-honey" },
-              { label: "Free to use", cents: avail, color: "bg-sage" },
+              { label: "Free to use", cents: avail, color: "bg-teal" },
             ];
             return (
               <>
@@ -86,7 +86,7 @@ export default async function FundOverview({ params }: { params: Promise<{ fundI
         <section>
           <div className="flex items-baseline justify-between">
             <h2 className="text-xl">Recent activity</h2>
-            <Link href={`/dashboard/${fundId}/statement`} className="text-sm font-semibold text-plum hover:underline">Full statement</Link>
+            <Link href={`/dashboard/${fundId}/statement`} className="text-sm font-semibold text-navy hover:underline">Full statement</Link>
           </div>
           <div className="card mt-4">
             {activity.length === 0 ? (
@@ -99,7 +99,7 @@ export default async function FundOverview({ params }: { params: Promise<{ fundI
                       <p className="truncate text-[0.95rem]">{e.description}</p>
                       <p className="text-xs text-ink-faint">{formatDate(e.createdAt)}</p>
                     </div>
-                    <span className={`shrink-0 font-semibold ${e.amountCents >= 0 ? "text-sage" : "text-ink"}`}>
+                    <span className={`shrink-0 font-semibold ${e.amountCents >= 0 ? "text-teal" : "text-ink"}`}>
                       {e.amountCents >= 0 ? "+" : "−"}{formatCents(Math.abs(e.amountCents))}
                     </span>
                   </li>

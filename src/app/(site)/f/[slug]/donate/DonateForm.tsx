@@ -33,14 +33,14 @@ export function DonateForm({ fundId, beneficiary, feePct, demo }: { fundId: stri
               onClick={() => { setPreset(p); setCustom(""); }}
               className={cn(
                 "rounded-xl border py-3 font-semibold transition-colors",
-                preset === p ? "border-plum bg-plum-soft text-plum" : "border-line bg-white hover:border-ink-faint",
+                preset === p ? "border-navy bg-navy-soft text-navy" : "border-line bg-white hover:border-ink-faint",
               )}
               aria-pressed={preset === p}
             >
               {formatCents(p, { whole: true })}
             </button>
           ))}
-          <div className={cn("relative rounded-xl border bg-white", preset === null ? "border-plum" : "border-line")}>
+          <div className={cn("relative rounded-xl border bg-white", preset === null ? "border-navy" : "border-line")}>
             <span className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-faint">$</span>
             <input
               inputMode="decimal"
@@ -55,10 +55,10 @@ export function DonateForm({ fundId, beneficiary, feePct, demo }: { fundId: stri
       </fieldset>
 
       <label className="flex items-start gap-3 rounded-xl bg-sand/60 p-4 cursor-pointer">
-        <input type="checkbox" name="coverFees" checked={cover} onChange={(e) => setCover(e.target.checked)} className="mt-1 accent-[var(--color-plum)]" />
+        <input type="checkbox" name="coverFees" checked={cover} onChange={(e) => setCover(e.target.checked)} className="mt-1 accent-[var(--color-navy)]" />
         <span className="text-sm leading-relaxed">
           <span className="font-semibold">Add {formatCents(fee)} to cover card processing</span>
-          <span className="block text-ink-soft">This way {beneficiary}&rsquo;s fund gets the full {amount ? formatCents(amount) : "gift"}.</span>
+          <span className="block text-ink-soft">This way {beneficiary} gets the full {amount ? formatCents(amount) : "gift"}.</span>
         </span>
       </label>
 
@@ -74,7 +74,7 @@ export function DonateForm({ fundId, beneficiary, feePct, demo }: { fundId: stri
       </div>
 
       <label className="flex items-center gap-3 text-sm cursor-pointer">
-        <input type="checkbox" name="isAnonymous" className="accent-[var(--color-plum)]" />
+        <input type="checkbox" name="isAnonymous" className="accent-[var(--color-navy)]" />
         Don&rsquo;t show my name on the page. The family and Rare Village will still see it.
       </label>
 

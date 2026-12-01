@@ -16,7 +16,7 @@ export function LoginForm({ next }: { next?: string }) {
         <input name="password" type="password" required autoComplete="current-password" className="input" />
       </label>
       <FormMessage state={state} />
-      <SubmitButton className="btn btn-plum w-full" pendingText="Signing in…">Sign in</SubmitButton>
+      <SubmitButton className="btn btn-navy w-full" pendingText="Signing in…">Sign in</SubmitButton>
     </form>
   );
 }
@@ -37,7 +37,7 @@ export function SignupForm({ next }: { next?: string }) {
         <span className="field-hint block">At least 10 characters.</span>
       </label>
       <FormMessage state={state} />
-      <SubmitButton className="btn btn-plum w-full" pendingText="Creating your account…">Create account</SubmitButton>
+      <SubmitButton className="btn btn-navy w-full" pendingText="Creating your account…">Create account</SubmitButton>
     </form>
   );
 }

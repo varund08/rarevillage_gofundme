@@ -20,7 +20,7 @@ export default async function AdminGifts() {
               <tr key={g.id}>
                 <td className="whitespace-nowrap">{formatDate(g.completedAt ?? g.createdAt)}</td>
                 <td><p className="font-semibold">{g.donorName}</p><p className="text-xs text-ink-faint">{g.donorEmail}</p></td>
-                <td><Link href={`/admin/funds/${g.fundId}`} className="text-plum hover:underline">{g.fund.name}</Link></td>
+                <td><Link href={`/admin/funds/${g.fundId}`} className="text-navy hover:underline">{g.fund.name}</Link></td>
                 <td className="text-right font-semibold">{formatCents(g.amountCents)}</td>
                 <td className="text-right text-ink-soft">{formatCents(g.coverFeeCents)}</td>
                 <td className="text-xs text-ink-soft">{g.receiptNumber}</td>

@@ -11,7 +11,7 @@ export function MarkPaidForm({ id }: { id: string }) {
       <input type="hidden" name="id" value={id} />
       <div className="flex gap-2">
         <input name="paymentRef" placeholder="Check # or ACH ref" maxLength={120} className="input !py-1.5 text-sm" aria-label="Payment reference" />
-        <SubmitButton className="btn btn-plum btn-sm" pendingText="…">Mark paid</SubmitButton>
+        <SubmitButton className="btn btn-navy btn-sm" pendingText="…">Mark paid</SubmitButton>
       </div>
       <label className="flex items-center gap-2 text-xs text-ink-faint"><input type="checkbox" name="override" /> Pay anyway if the fund is short</label>
       <FormMessage state={state} />
@@ -28,7 +28,7 @@ function DeclineForm({ id, action: serverAction }: { id: string; action: typeof 
       <input type="hidden" name="id" value={id} />
       <textarea name="note" required maxLength={1000} placeholder="A note for the family" className="input !min-h-16 text-sm" />
       <div className="flex gap-2">
-        <SubmitButton className="btn btn-ghost btn-sm text-coral-dark">Confirm decline</SubmitButton>
+        <SubmitButton className="btn btn-ghost btn-sm text-rose-dark">Confirm decline</SubmitButton>
         <button type="button" onClick={() => setOpen(false)} className="btn btn-ghost btn-sm">Cancel</button>
       </div>
       <FormMessage state={state} />
@@ -66,7 +66,7 @@ export function EntryForm({ fundId }: { fundId: string }) {
         <input name="description" required maxLength={300} placeholder={kind === "offline_gift" ? "e.g. Check #1042" : "Reason for the correction"} className="input" aria-label="Description" />
       </div>
       <FormMessage state={state} />
-      <SubmitButton className="btn btn-plum btn-sm" pendingText="Recording…">Record</SubmitButton>
+      <SubmitButton className="btn btn-navy btn-sm" pendingText="Recording…">Record</SubmitButton>
     </form>
   );
 }

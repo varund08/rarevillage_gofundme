@@ -33,7 +33,7 @@ export default async function ApplyPage() {
         <div className="card mt-10 p-8">
           <h2 className="text-2xl">We have your application</h2>
           <p className="mt-2 text-ink-soft">Thank you. We&rsquo;re reviewing <strong>{pendingApp.fundName}</strong> and will be in touch soon.</p>
-          <Link href="/dashboard" className="btn btn-plum mt-6">Go to your portal</Link>
+          <Link href="/dashboard" className="btn btn-navy mt-6">Go to your portal</Link>
         </div>
       ) : (
         <div className="card mt-10 p-6 md:p-10">

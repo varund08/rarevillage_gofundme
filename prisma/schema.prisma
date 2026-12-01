@@ -123,6 +123,10 @@ model Fund {
   status          FundStatus   @default(ACTIVE)
   published       Boolean      @default(false)
   coverImageId    String?
+  /// True when the cover is a logo (shown whole on white) rather than a photo.
+  coverIsLogo     Boolean      @default(false)
+  /// GoFundMe Pro / Classy campaign id, for matching imported history.
+  legacyCampaignId String?     @unique
   researchPartner String?
   researchUrl     String?
   location        String?

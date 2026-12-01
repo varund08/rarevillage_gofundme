@@ -64,7 +64,7 @@ export function ApplicationForm({ draft, userName }: { draft: Application | null
           <p>Either party may end the agreement with written notice. Any balance left stays with Rare Village for a related charitable purpose.</p>
         </div>
         <label className="flex items-start gap-3 text-sm cursor-pointer">
-          <input type="checkbox" name="agree" className="mt-1 accent-[var(--color-plum)]" />
+          <input type="checkbox" name="agree" className="mt-1 accent-[var(--color-navy)]" />
           I&rsquo;ve read the fiscal sponsorship agreement and agree to its terms.
         </label>
         <label className="block max-w-md"><span className="field-label">Type your full name to sign</span>

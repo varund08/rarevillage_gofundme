@@ -67,7 +67,7 @@ const pageSchema = z.object({
   fundId: z.string().min(1),
   name: z.string().trim().min(3).max(100),
   beneficiaryName: z.string().trim().min(1).max(80),
-  diagnosis: z.string().trim().min(2).max(120),
+  diagnosis: z.string().trim().max(120),
   tagline: z.string().trim().max(220),
   story: z.string().trim().max(15000),
   goal: z.string(),

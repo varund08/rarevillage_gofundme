@@ -51,7 +51,7 @@ export default async function DashboardHome() {
                 <StatusPill status={a.status} />
               </div>
               <p className="mt-2 text-sm text-ink-soft">
-                {a.status === "DRAFT" && <>Saved but not yet submitted. <Link className="text-plum font-semibold hover:underline" href="/apply">Finish it</Link></>}
+                {a.status === "DRAFT" && <>Saved but not yet submitted. <Link className="text-navy font-semibold hover:underline" href="/apply">Finish it</Link></>}
                 {a.status === "SUBMITTED" && `Submitted ${formatDate(a.signedAt ?? a.updatedAt, "long")}. Our team usually reviews within a few business days.`}
                 {a.status === "APPROVED" && "Approved. Welcome to the village."}
                 {a.status === "DECLINED" && (a.reviewNote || "Our team will be in touch with more detail.")}

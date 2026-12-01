@@ -32,9 +32,9 @@ export default async function AdminFund({ params }: { params: Promise<{ fundId: 
         }
       />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Balance" value={formatCents(t.balanceCents)} tone="sage" />
+        <Stat label="Balance" value={formatCents(t.balanceCents)} tone="teal" />
         <Stat label="Raised" value={formatCents(t.raisedCents)} hint={`${t.donorCount} gifts`} />
-        <Stat label="Paid out" value={formatCents(t.spentCents)} tone="plum" />
+        <Stat label="Paid out" value={formatCents(t.spentCents)} tone="navy" />
         <Stat label="Pending requests" value={formatCents(t.pendingCents)} tone="honey" />
       </div>
 
@@ -49,7 +49,7 @@ export default async function AdminFund({ params }: { params: Promise<{ fundId: 
                   <tr key={e.id}>
                     <td className="whitespace-nowrap text-ink-soft">{formatDate(e.createdAt)}</td>
                     <td>{e.description}<span className="ml-2 text-xs text-ink-faint">{e.type.toLowerCase()}</span></td>
-                    <td className={`text-right whitespace-nowrap font-semibold ${e.amountCents >= 0 ? "text-sage" : ""}`}>{e.amountCents >= 0 ? "+" : "−"}{formatCents(Math.abs(e.amountCents))}</td>
+                    <td className={`text-right whitespace-nowrap font-semibold ${e.amountCents >= 0 ? "text-teal" : ""}`}>{e.amountCents >= 0 ? "+" : "−"}{formatCents(Math.abs(e.amountCents))}</td>
                   </tr>
                 ))}
               </tbody>
@@ -75,7 +75,7 @@ export default async function AdminFund({ params }: { params: Promise<{ fundId: 
             <div className="flex gap-2">
               {(["ACTIVE", "PAUSED", "CLOSED"] as const).map((s) => (
                 <form key={s} action={setFundStatus.bind(null, fund.id, s)}>
-                  <button disabled={fund.status === s} className={`btn btn-sm ${fund.status === s ? "btn-plum" : "btn-ghost"}`}>{s.charAt(0) + s.slice(1).toLowerCase()}</button>
+                  <button disabled={fund.status === s} className={`btn btn-sm ${fund.status === s ? "btn-navy" : "btn-ghost"}`}>{s.charAt(0) + s.slice(1).toLowerCase()}</button>
                 </form>
               ))}
             </div>

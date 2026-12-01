@@ -57,7 +57,7 @@ export default async function AdminApplications() {
               <tbody>
                 {done.map((a) => (
                   <tr key={a.id}>
-                    <td>{a.fundId ? <Link className="text-plum font-semibold hover:underline" href={`/admin/funds/${a.fundId}`}>{a.fundName}</Link> : a.fundName}</td>
+                    <td>{a.fundId ? <Link className="text-navy font-semibold hover:underline" href={`/admin/funds/${a.fundId}`}>{a.fundName}</Link> : a.fundName}</td>
                     <td>{a.user.name}</td>
                     <td>{a.reviewedAt && formatDate(a.reviewedAt)}</td>
                     <td><StatusPill status={a.status} /></td>

@@ -1,5 +1,9 @@
 /**
- * Sample data for local development and demos. Every family here is fictional.
+ * Sample data for local development and demos.
+ *  - Rare Village's real funds are imported from prisma/data (public pages).
+ *  - Three FICTIONAL funds with made-up gifts and invoices are created
+ *    unpublished, so the family portal and staff admin have history to show
+ *    without fake activity appearing on any real fund's page.
  *   npm run db:seed
  * Creates two logins (password from SEED_PASSWORD, default "village-demo-2026"):
  *   staff@example.org   (Rare Village staff / admin)
@@ -7,6 +11,7 @@
  */
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { importRareVillageFunds } from "./import-rarevillage";
 
 const db = new PrismaClient();
 const PASSWORD = process.env.SEED_PASSWORD ?? "village-demo-2026";
@@ -81,7 +86,7 @@ async function main() {
       data: {
         slug: f.slug, name: f.name, beneficiaryName: f.beneficiaryName, diagnosis: f.diagnosis, template: f.template, tagline: f.tagline,
         location: f.location, goalCents: f.goalCents, researchPartner: f.researchPartner, researchUrl: f.researchUrl, story: f.story,
-        published: true, members: { create: f.members.map((userId) => ({ userId })) },
+        published: false, members: { create: f.members.map((userId) => ({ userId })) },
       },
     });
 
@@ -137,6 +142,7 @@ async function main() {
     },
   });
 
+  await importRareVillageFunds(db);
   console.log(`Seeded. Sign in with staff@example.org or family@example.org, password: ${PASSWORD}`);
 }
 

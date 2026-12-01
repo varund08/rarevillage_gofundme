@@ -20,7 +20,7 @@ export function MilestoneForm({ fundId }: { fundId: string }) {
           <input name="target" inputMode="decimal" className="input pl-7" placeholder="25,000" /></div>
         <span className="field-hint block">Shown as reached automatically once you&rsquo;ve raised this much. You can also mark it reached yourself.</span></label>
       <FormMessage state={state} />
-      <SubmitButton className="btn btn-plum btn-sm">Add milestone</SubmitButton>
+      <SubmitButton className="btn btn-navy btn-sm">Add milestone</SubmitButton>
     </form>
   );
 }
@@ -37,7 +37,7 @@ export function UpdateForm({ fundId }: { fundId: string }) {
       <label className="block"><span className="field-label">Update</span>
         <textarea name="body" required maxLength={8000} className="input" /></label>
       <FormMessage state={state} />
-      <SubmitButton className="btn btn-plum btn-sm" pendingText="Posting…">Post update</SubmitButton>
+      <SubmitButton className="btn btn-navy btn-sm" pendingText="Posting…">Post update</SubmitButton>
     </form>
   );
 }

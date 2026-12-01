@@ -1,27 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #fbf7f1;
-  --color-sand: #f3ece2;
-  --color-line: #e7ddd0;
-  --color-ink: #2b2530;
-  --color-ink-soft: #5f5866;
-  --color-ink-faint: #8d8592;
-  --color-plum: #5a3e73;
-  --color-plum-dark: #45305a;
-  --color-plum-soft: #efe8f4;
-  --color-coral: #d8664a;
-  --color-coral-dark: #bf5338;
-  --color-coral-soft: #fbe9e3;
-  --color-sage: #5f8466;
-  --color-sage-soft: #e6efe6;
-  --color-honey: #b7862c;
-  --color-honey-soft: #f8eed8;
+  /* Rare Village brand (from rarevillage.org): teal accent, navy, warm off-white. */
+  --color-cream: #fcf9f7;
+  --color-sand: #f4eee9;
+  --color-line: #e8e0d9;
+  --color-ink: #1f2f45;
+  --color-ink-soft: #55606f;
+  --color-ink-faint: #8a929d;
+  --color-navy: #1f4373;
+  --color-navy-dark: #17345b;
+  --color-navy-soft: #e9eef6;
+  --color-teal: #1b8c77;
+  --color-teal-dark: #146f5e;
+  --color-teal-soft: #e2f2ee;
+  --color-rose: #d55342;
+  --color-rose-dark: #b8412f;
+  --color-rose-soft: #fbe8e5;
+  --color-honey: #b37a1c;
+  --color-honey-soft: #fbf0dc;
 
-  --font-serif: var(--font-display), Georgia, serif;
+  --font-serif: var(--font-display), system-ui, sans-serif;
   --font-sans: var(--font-body), system-ui, sans-serif;
 
-  --radius-card: 18px;
+  --radius-card: 16px;
 }
 
 @layer base {
@@ -36,14 +38,15 @@
   }
   h1, h2, h3 {
     font-family: var(--font-serif);
-    letter-spacing: -0.01em;
-    font-weight: 500;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+    color: var(--color-navy);
   }
   ::selection {
-    background: var(--color-coral-soft);
+    background: var(--color-teal-soft);
   }
   :focus-visible {
-    outline: 2px solid var(--color-plum);
+    outline: 2px solid var(--color-navy);
     outline-offset: 2px;
     border-radius: 6px;
   }
@@ -64,10 +67,10 @@
     white-space: nowrap;
   }
   .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-  .btn-primary { background: var(--color-coral); color: white; }
-  .btn-primary:hover { background: var(--color-coral-dark); }
-  .btn-plum { background: var(--color-plum); color: white; }
-  .btn-plum:hover { background: var(--color-plum-dark); }
+  .btn-primary { background: var(--color-teal); color: white; }
+  .btn-primary:hover { background: var(--color-teal-dark); }
+  .btn-navy { background: var(--color-navy); color: white; }
+  .btn-navy:hover { background: var(--color-navy-dark); }
   .btn-ghost { border: 1px solid var(--color-line); background: white; color: var(--color-ink); }
   .btn-ghost:hover { border-color: var(--color-ink-faint); }
   .btn-sm { padding: 0.45rem 0.9rem; font-size: 0.85rem; }
@@ -89,10 +92,10 @@
     font-size: 0.95rem;
     transition: border-color 150ms, box-shadow 150ms;
   }
-  .input:focus { outline: none; border-color: var(--color-plum); box-shadow: 0 0 0 3px var(--color-plum-soft); }
+  .input:focus { outline: none; border-color: var(--color-navy); box-shadow: 0 0 0 3px var(--color-navy-soft); }
   textarea.input { min-height: 7rem; line-height: 1.55; }
 
-  .eyebrow { font-size: 0.9rem; font-weight: 600; color: var(--color-coral-dark); }
+  .eyebrow { font-size: 0.9rem; font-weight: 600; color: var(--color-teal-dark); }
 
   .prose-story p { margin-bottom: 1.05em; line-height: 1.75; }
   .prose-story p:last-child { margin-bottom: 0; }

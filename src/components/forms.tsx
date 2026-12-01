@@ -25,15 +25,15 @@ export function SubmitButton({
 export function FormMessage({ state }: { state: FormState }) {
   if (!state) return null;
   if (state.error)
-    return <p role="alert" className="rounded-xl bg-coral-soft text-coral-dark px-4 py-3 text-sm">{state.error}</p>;
+    return <p role="alert" className="rounded-xl bg-rose-soft text-rose-dark px-4 py-3 text-sm">{state.error}</p>;
   if (state.message)
-    return <p role="status" className="rounded-xl bg-sage-soft text-sage px-4 py-3 text-sm">{state.message}</p>;
+    return <p role="status" className="rounded-xl bg-teal-soft text-teal px-4 py-3 text-sm">{state.message}</p>;
   return null;
 }
 
 export function FieldError({ state, name }: { state: FormState; name: string }) {
   const msg = state?.fieldErrors?.[name];
-  return msg ? <p className="mt-1 text-sm text-coral-dark">{msg}</p> : null;
+  return msg ? <p className="mt-1 text-sm text-rose-dark">{msg}</p> : null;
 }
 
 export function Field({

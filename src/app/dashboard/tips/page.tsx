@@ -20,7 +20,7 @@ export default function TipsPage() {
       <ol className="grid gap-4 md:grid-cols-2 max-w-5xl">
         {TIPS.map(([title, body], i) => (
           <li key={title} className="card p-6">
-            <p className="font-serif text-2xl text-coral/80">{String(i + 1).padStart(2, "0")}</p>
+            <p className="font-serif text-2xl text-teal/80">{String(i + 1).padStart(2, "0")}</p>
             <h2 className="mt-2 font-sans font-semibold text-lg">{title}</h2>
             <p className="mt-2 text-ink-soft leading-relaxed">{body}</p>
           </li>

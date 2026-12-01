@@ -60,18 +60,25 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
 
   const header = (
     <div>
-      <p className="eyebrow">{fund.diagnosis}</p>
+      {fund.diagnosis && <p className="eyebrow">{fund.diagnosis}</p>}
       <h1 className="mt-3 text-4xl md:text-[3.1rem] leading-[1.08]">{fund.name}</h1>
       {fund.tagline && <p className="mt-4 text-lg text-ink-soft leading-relaxed max-w-2xl">{fund.tagline}</p>}
       {fund.location && <p className="mt-3 text-sm text-ink-faint">{fund.location}</p>}
     </div>
   );
 
-  const story = fund.story && (
+  const story = !fund.story ? (
     <section>
-      <h2 className="text-2xl">{fund.beneficiaryName}&rsquo;s story</h2>
+      <h2 className="text-2xl">Our story</h2>
+      <p className="mt-3 text-ink-soft leading-relaxed">
+        This family is still writing their story for this page. Every gift goes to {fund.name}, held by Rare Village Foundation.
+      </p>
+    </section>
+  ) : (
+    <section>
+      <h2 className="text-2xl">Our story</h2>
       <div className="prose-story mt-4 text-[1.05rem] text-ink/90">
-        {fund.story.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)}
+        {fund.story.split(/\n{2,}/).filter((p, i) => !(i === 0 && p.trim() === fund.tagline.trim())).map((p, i) => <p key={i}>{p}</p>)}
       </div>
     </section>
   );
@@ -88,7 +95,7 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
               {i < fund.milestones.length - 1 && <span className="absolute left-[11px] top-6 bottom-0 w-px bg-line" aria-hidden />}
               <span
                 className={`absolute left-0 top-0.5 h-6 w-6 rounded-full border-2 flex items-center justify-center text-[11px] font-bold ${
-                  done ? "bg-sage border-sage text-white" : "bg-white border-line text-ink-faint"
+                  done ? "bg-teal border-teal text-white" : "bg-white border-line text-ink-faint"
                 }`}
                 aria-hidden
               >
@@ -99,7 +106,7 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
                 {m.targetCents > 0 && <span className="text-sm text-ink-faint">{formatCents(m.targetCents, { whole: true })}</span>}
               </div>
               {m.description && <p className="mt-1 text-ink-soft leading-relaxed text-[0.95rem]">{m.description}</p>}
-              {done && <p className="mt-1 text-xs font-semibold text-sage">Reached{m.reachedAt ? ` ${formatDate(m.reachedAt)}` : ""}</p>}
+              {done && <p className="mt-1 text-xs font-semibold text-teal">Reached{m.reachedAt ? ` ${formatDate(m.reachedAt)}` : ""}</p>}
             </li>
           );
         })}
@@ -108,15 +115,15 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
   );
 
   const research = fund.researchPartner && (
-    <section className="rounded-[var(--radius-card)] bg-plum-soft p-6">
-      <p className="eyebrow !text-plum">Research partner</p>
+    <section className="rounded-[var(--radius-card)] bg-navy-soft p-6">
+      <p className="eyebrow !text-navy">Research partner</p>
       <p className="mt-2 font-serif text-xl">This fund supports work with {fund.researchPartner}.</p>
       <p className="mt-2 text-sm text-ink-soft leading-relaxed">
         Gifts here help pay for the research project the family is pursuing with their partner. Milestones are updated as the work moves
         forward.
       </p>
       {fund.researchUrl && (
-        <a href={fund.researchUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-plum hover:underline">
+        <a href={fund.researchUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-navy hover:underline">
           Learn about the partnership →
         </a>
       )}
@@ -152,7 +159,7 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
       <h2 className="text-2xl">Updates from the family</h2>
       <div className="mt-5 space-y-6">
         {fund.updates.map((u) => (
-          <article key={u.id} className="border-l-2 border-coral/40 pl-5">
+          <article key={u.id} className="border-l-2 border-teal/40 pl-5">
             <p className="text-xs text-ink-faint">{formatDate(u.createdAt, "long")}</p>
             <h3 className="mt-1 font-sans font-semibold">{u.title}</h3>
             <div className="prose-story mt-2 text-ink-soft">{u.body.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>)}</div>
@@ -168,7 +175,7 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
       <ul className="mt-5 space-y-5">
         {gifts.map((g) => (
           <li key={g.id} className="flex gap-4">
-            <span className="mt-0.5 h-9 w-9 shrink-0 rounded-full bg-coral-soft text-coral-dark flex items-center justify-center font-semibold text-sm" aria-hidden>
+            <span className="mt-0.5 h-9 w-9 shrink-0 rounded-full bg-teal-soft text-teal-dark flex items-center justify-center font-semibold text-sm" aria-hidden>
               {g.isAnonymous ? "♡" : g.donorName[0]?.toUpperCase()}
             </span>
             <div>
@@ -190,14 +197,14 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
       <RaisedLine raised={totals.raisedCents} goal={fund.goalCents} donors={totals.donorCount} />
       <div className="mt-6 space-y-2.5">
         {open ? (
-          <Link href={`/f/${fund.slug}/donate`} className="btn btn-primary w-full text-base py-3">Give to {fund.beneficiaryName}&rsquo;s fund</Link>
+          <Link href={`/f/${fund.slug}/donate`} className="btn btn-primary w-full text-base py-3">Donate to this fund</Link>
         ) : (
           <p className="rounded-xl bg-sand px-4 py-3 text-sm text-ink-soft">This fund isn&rsquo;t accepting gifts right now.</p>
         )}
         <ShareButton url={pageUrl} title={fund.name} />
       </div>
       <p className="mt-5 text-xs text-ink-faint leading-relaxed">
-        Gifts are made to Rare Village Foundation, a 501(c)(3), for {fund.beneficiaryName}&rsquo;s fund, and are tax-deductible as allowed by law.
+        Gifts are made to Rare Village Foundation, a 501(c)(3), for {fund.name}, and are tax-deductible as allowed by law.
       </p>
     </aside>
   );
@@ -214,7 +221,7 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
         {preview}
         <div className="mx-auto max-w-4xl px-5 py-12">
           <div className="grid gap-8 md:grid-cols-[220px_1fr] items-start">
-            <FundCover imageId={fund.coverImageId} name={fund.beneficiaryName} className="aspect-square" />
+            <FundCover imageId={fund.coverImageId} isLogo={fund.coverIsLogo} name={fund.beneficiaryName} className="aspect-square" />
             {header}
           </div>
           <div className="mt-8 md:hidden">{donateBox}</div>
@@ -236,7 +243,7 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
           <div className="mt-8 md:hidden">{donateBox}</div>
           <div className="mt-10 grid gap-10 md:grid-cols-[1fr_340px]">
             <div className="space-y-12">
-              <FundCover imageId={fund.coverImageId} name={fund.beneficiaryName} className="aspect-[16/9]" />
+              <FundCover imageId={fund.coverImageId} isLogo={fund.coverIsLogo} name={fund.beneficiaryName} className={fund.coverIsLogo ? "aspect-[2/1]" : "aspect-[16/9]"} />
               {research}
               {milestones}
               {story}
@@ -256,7 +263,7 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
     <>
       {preview}
       <div className="mx-auto max-w-6xl px-5 pt-8">
-        <FundCover imageId={fund.coverImageId} name={fund.beneficiaryName} className="aspect-[16/9] md:aspect-[21/9]" />
+        <FundCover imageId={fund.coverImageId} isLogo={fund.coverIsLogo} name={fund.beneficiaryName} className={fund.coverIsLogo ? "aspect-[2/1] md:aspect-[4/1]" : "aspect-[16/9] md:aspect-[21/9]"} />
       </div>
       <div className="mx-auto max-w-6xl px-5 py-12 grid gap-10 md:grid-cols-[1fr_340px]">
         <div className="space-y-12">

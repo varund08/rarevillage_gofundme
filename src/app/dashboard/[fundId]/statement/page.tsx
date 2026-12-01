@@ -36,7 +36,7 @@ export default async function StatementPage({ params }: { params: Promise<{ fund
                 <td className="whitespace-nowrap">{formatDate(e.createdAt)}</td>
                 <td>{TYPE_LABEL[e.type]}</td>
                 <td>{e.description}</td>
-                <td className={`text-right whitespace-nowrap font-semibold ${e.amountCents >= 0 ? "text-sage" : ""}`}>
+                <td className={`text-right whitespace-nowrap font-semibold ${e.amountCents >= 0 ? "text-teal" : ""}`}>
                   {e.amountCents >= 0 ? "+" : "−"}{formatCents(Math.abs(e.amountCents))}
                 </td>
                 <td className="text-right whitespace-nowrap text-ink-soft">{formatCents(e.balance)}</td>

@@ -20,7 +20,7 @@ export default async function FundsPage({ searchParams }: { searchParams: Promis
         ],
       }),
     },
-    orderBy: { updatedAt: "desc" },
+    orderBy: { name: "asc" },
   });
   const raised = await raisedByFund(funds.map((f) => f.id));
 
@@ -32,7 +32,7 @@ export default async function FundsPage({ searchParams }: { searchParams: Promis
       </p>
       <form className="mt-8 max-w-lg flex gap-2" role="search">
         <input name="q" defaultValue={q} placeholder="Try “FOXG1”, “Lily”, or “Texas”" className="input" aria-label="Search families" />
-        <button className="btn btn-plum">Search</button>
+        <button className="btn btn-navy">Search</button>
       </form>
       {funds.length === 0 ? (
         <p className="mt-14 text-ink-soft">No families match “{q}”. Try a different word.</p>

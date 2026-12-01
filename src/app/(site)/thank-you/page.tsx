@@ -34,7 +34,7 @@ export default async function ThankYou({ searchParams }: { searchParams: Promise
 
   return (
     <div className="mx-auto max-w-2xl px-5 py-20 text-center">
-      <p className="font-serif text-6xl text-coral" aria-hidden>♡</p>
+      <p className="font-serif text-6xl text-teal" aria-hidden>♡</p>
       <h1 className="mt-4 text-4xl md:text-5xl">{done ? `Thank you, ${firstName}.` : "Your gift is on its way."}</h1>
       <p className="mt-5 text-lg text-ink-soft leading-relaxed">
         {done
@@ -61,7 +61,7 @@ export default async function ThankYou({ searchParams }: { searchParams: Promise
       )}
 
       <div className="mt-10 flex flex-wrap justify-center gap-3">
-        <Link href={`/f/${donation.fund.slug}`} className="btn btn-plum">Back to {donation.fund.beneficiaryName}&rsquo;s page</Link>
+        <Link href={`/f/${donation.fund.slug}`} className="btn btn-navy">Back to {donation.fund.name}</Link>
         <Link href="/funds" className="btn btn-ghost">Meet other families</Link>
       </div>
     </div>
