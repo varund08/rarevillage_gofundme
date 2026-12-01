@@ -6,6 +6,8 @@ Rare Village's own donation and fiscal-sponsorship platform, replacing GoFundMe 
 - **Families** apply online (this replaces the signed PDF), build their page from a template, and send in invoices and reimbursements. They can see their live balance, every gift and every payment at any hour.
 - **Rare Village staff** review applications, approve and pay invoices, record checks and wires, and export everything to CSV.
 
+**Demo video (1.5 min):** [docs/demo.mp4](docs/demo.mp4). It shows a donor giving, a family sending in an invoice, staff paying it, and the family seeing the payment.
+
 ## Stack
 
 Next.js 15 (App Router, server actions) · Postgres + Prisma · Stripe Checkout · Tailwind CSS 4. Built for Vercel.
@@ -39,7 +41,18 @@ If `STRIPE_SECRET_KEY` is empty and `DEMO_PAYMENTS=true`, the donate button reco
 3. In Stripe, add a webhook endpoint `https://<APP_URL>/api/stripe/webhook` for these events: `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`.
 4. Vercel runs `vercel-build`, which applies migrations and then builds.
 5. Create the first staff account by running `npm run create-admin -- you@rarevillage.org "Your Name"` against the production `DATABASE_URL`.
-6. Point a subdomain such as `giving.rarevillage.org` at Vercel in GoDaddy. Then link the Donate button on the WordPress site to it.
+6. Load Rare Village's 59 funds into the production database: `DATABASE_URL=... npx tsx prisma/import-rarevillage.ts`.
+7. Point a subdomain such as `giving.rarevillage.org` at Vercel in GoDaddy. Then link the Donate button on the WordPress site to it.
+
+### Demo deployment (before Stripe is connected)
+
+To give Kasey a clickable demo, use a separate demo database, never the real one, and set these extra variables:
+- `DEMO_PAYMENTS=true` and `ALLOW_DEMO_IN_PROD=true`, so the donate button records a test gift without charging a card.
+- Leave `STRIPE_SECRET_KEY` empty.
+
+Then run `ALLOW_SEED=true npm run db:seed` against the demo database. This loads the 59 funds plus the demo logins (`staff@example.org`, `family@example.org`, password `village-demo-2026`).
+
+Remove all of this before real launch: delete the demo variables, use a fresh database, and create real staff accounts with `npm run create-admin`.
 
 ## How the money works
 
