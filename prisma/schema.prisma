@@ -1,0 +1,292 @@
+// Rare Village Giving — data model
+//
+// Money rules:
+//  * Every amount is an integer number of cents. Never floats.
+//  * A fund's balance is the SUM of its LedgerEntry rows. Ledger rows are
+//    append-only: the app never updates or deletes them. Corrections are made
+//    with a new ADJUSTMENT entry, so the history always explains the balance.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  ADMIN // Rare Village staff
+  FAMILY // a fund holder (parent, caregiver, patient advocate)
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(FAMILY)
+  createdAt    DateTime @default(now())
+
+  sessions      Session[]
+  memberships   FundMember[]
+  applications  Application[]
+  disbursements Disbursement[] @relation("SubmittedBy")
+  auditLogs     AuditLog[]
+}
+
+/// Server-side sessions. The cookie holds a random token; only its SHA-256
+/// hash is stored, so a database leak cannot be replayed as a login.
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+/// Failed login attempts, used for rate limiting.
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  key       String // email or ip
+  createdAt DateTime @default(now())
+
+  @@index([key, createdAt])
+}
+
+enum ApplicationStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  DECLINED
+}
+
+/// Fiscal sponsorship application (replaces the signed PDF).
+model Application {
+  id              String            @id @default(cuid())
+  userId          String
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status          ApplicationStatus @default(DRAFT)
+
+  fundName        String
+  beneficiaryName String
+  relationship    String
+  diagnosis       String
+  diagnosisDetail String            @db.Text
+  purpose         String            @db.Text
+  researchPartner String?
+  goalCents       Int
+  phone           String
+  city            String
+  state           String
+
+  agreedToTerms   Boolean           @default(false)
+  signatureName   String?
+  signedAt        DateTime?
+  signedIp        String?
+
+  reviewNote      String?           @db.Text
+  reviewedAt      DateTime?
+  fundId          String?           @unique
+  fund            Fund?             @relation(fields: [fundId], references: [id])
+
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+}
+
+enum FundStatus {
+  ACTIVE
+  PAUSED // page visible, donations closed
+  CLOSED
+}
+
+enum PageTemplate {
+  STORY // large photo, long-form story
+  JOURNEY // research project with milestones up front
+  SIMPLE // short and to the point
+}
+
+model Fund {
+  id              String       @id @default(cuid())
+  slug            String       @unique
+  name            String // "Team Lily" / "Lily's Fund for FOXG1 Research"
+  beneficiaryName String
+  diagnosis       String
+  tagline         String       @default("")
+  story           String       @default("") @db.Text
+  goalCents       Int          @default(0)
+  template        PageTemplate @default(STORY)
+  status          FundStatus   @default(ACTIVE)
+  published       Boolean      @default(false)
+  coverImageId    String?
+  researchPartner String?
+  researchUrl     String?
+  location        String?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  members       FundMember[]
+  donations     Donation[]
+  ledger        LedgerEntry[]
+  disbursements Disbursement[]
+  milestones    Milestone[]
+  updates       FundUpdate[]
+  files         StoredFile[]
+  application   Application?
+}
+
+model FundMember {
+  userId String
+  fundId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fund   Fund   @relation(fields: [fundId], references: [id], onDelete: Cascade)
+
+  @@id([userId, fundId])
+}
+
+enum DonationStatus {
+  PENDING
+  SUCCEEDED
+  REFUNDED
+  FAILED
+}
+
+model Donation {
+  id                String         @id @default(cuid())
+  fundId            String
+  fund              Fund           @relation(fields: [fundId], references: [id])
+  /// Gift to the fund, in cents (what the family's balance grows by).
+  amountCents       Int
+  /// Extra the donor chose to add to cover card processing, in cents.
+  coverFeeCents     Int            @default(0)
+  donorName         String
+  donorEmail        String
+  isAnonymous       Boolean        @default(false)
+  message           String?        @db.Text
+  inHonorOf         String?
+  status            DonationStatus @default(PENDING)
+  stripeSessionId   String?        @unique
+  stripePaymentId   String?
+  receiptNumber     String         @unique
+  createdAt         DateTime       @default(now())
+  completedAt       DateTime?
+
+  @@index([fundId, status])
+}
+
+enum LedgerType {
+  DONATION
+  DISBURSEMENT
+  REFUND
+  ADJUSTMENT
+}
+
+model LedgerEntry {
+  id             String       @id @default(cuid())
+  fundId         String
+  fund           Fund         @relation(fields: [fundId], references: [id])
+  type           LedgerType
+  /// Signed: positive adds to the fund, negative takes away.
+  amountCents    Int
+  description    String
+  donationId     String?      @unique
+  disbursementId String?      @unique
+  createdById    String?
+  createdAt      DateTime     @default(now())
+
+  @@index([fundId, createdAt])
+}
+
+enum DisbursementType {
+  INVOICE // pay a vendor / research lab directly
+  REIMBURSEMENT // pay the family back for an approved expense
+}
+
+enum DisbursementStatus {
+  SUBMITTED
+  APPROVED
+  PAID
+  DECLINED
+}
+
+/// A request to spend money from a fund: an invoice or a reimbursement.
+model Disbursement {
+  id            String             @id @default(cuid())
+  fundId        String
+  fund          Fund               @relation(fields: [fundId], references: [id])
+  type          DisbursementType
+  status        DisbursementStatus @default(SUBMITTED)
+  payee         String
+  amountCents   Int
+  description   String             @db.Text
+  category      String
+  invoiceNumber String?
+  dueDate       DateTime?
+  submittedById String
+  submittedBy   User               @relation("SubmittedBy", fields: [submittedById], references: [id])
+  reviewNote    String?            @db.Text
+  paidAt        DateTime?
+  paymentRef    String? // check number / ACH trace
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  documents     StoredFile[]
+
+  @@index([fundId, status])
+}
+
+model Milestone {
+  id          String    @id @default(cuid())
+  fundId      String
+  fund        Fund      @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  title       String
+  description String    @default("") @db.Text
+  targetCents Int       @default(0)
+  reachedAt   DateTime?
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+}
+
+model FundUpdate {
+  id        String   @id @default(cuid())
+  fundId    String
+  fund      Fund     @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  title     String
+  body      String   @db.Text
+  createdAt DateTime @default(now())
+}
+
+/// Uploaded files. Kept in Postgres for the MVP so private documents
+/// (invoices, receipts) are only ever served through an authorization check.
+model StoredFile {
+  id             String        @id @default(cuid())
+  fundId         String?
+  fund           Fund?         @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  disbursementId String?
+  disbursement   Disbursement? @relation(fields: [disbursementId], references: [id])
+  isPublic       Boolean       @default(false) // cover photos are public; invoices are not
+  filename       String
+  mimeType       String
+  size           Int
+  data           Bytes
+  uploadedById   String
+  createdAt      DateTime      @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String
+  detail    Json?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+}
