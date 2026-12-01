@@ -5,9 +5,8 @@ import { db } from "@/lib/db";
 import { fundTotals } from "@/lib/funds";
 import { formatCents } from "@/lib/money";
 import { formatDate } from "@/lib/utils";
-import { PageTitle, Stat } from "@/components/PortalShell";
+import { PageTitle } from "@/components/PortalShell";
 import { StatusPill } from "@/components/StatusPill";
-import { ProgressBar } from "@/components/Progress";
 
 export default async function FundOverview({ params }: { params: Promise<{ fundId: string }> }) {
   const { fundId } = await params;
@@ -40,22 +39,48 @@ export default async function FundOverview({ params }: { params: Promise<{ fundI
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat label="Available now" value={formatCents(t.balanceCents)} tone="sage" hint={t.pendingCents ? `${formatCents(t.pendingCents)} waiting to be paid` : "Nothing waiting to be paid"} />
-        <Stat label="Total raised" value={formatCents(t.raisedCents)} hint={`${t.donorCount} gifts`} />
-        <Stat label="Paid out" value={formatCents(t.spentCents)} tone="plum" hint="Invoices & reimbursements" />
-        <Stat label="In review" value={String(open.length)} tone="honey" hint={open.length === 1 ? "request" : "requests"} />
-      </div>
-
-      {fund.goalCents > 0 && (
-        <div className="card mt-4 p-5">
-          <div className="flex justify-between text-sm mb-2">
-            <span className="text-ink-soft">Toward your {formatCents(fund.goalCents, { whole: true })} goal</span>
-            <span className="font-semibold">{Math.round((t.raisedCents / fund.goalCents) * 100)}%</span>
-          </div>
-          <ProgressBar value={t.raisedCents} max={fund.goalCents} />
+      <section className="card p-6 md:p-8 grid gap-8 md:grid-cols-[1fr_1.25fr] items-center">
+        <div>
+          <p className="text-ink-soft">Available in your fund right now</p>
+          <p className="mt-1 font-serif text-5xl md:text-6xl text-sage leading-none">{formatCents(t.balanceCents)}</p>
+          <p className="mt-4 text-sm text-ink-soft leading-relaxed max-w-sm">
+            Of the {formatCents(t.raisedCents)} raised from {t.donorCount} {t.donorCount === 1 ? "gift" : "gifts"},{" "}
+            {formatCents(t.spentCents)} has been paid out
+            {t.pendingCents > 0 ? <>, and {formatCents(t.pendingCents)} is waiting on review</> : null}.
+          </p>
         </div>
-      )}
+        <div>
+          {(() => {
+            const total = Math.max(t.raisedCents + Math.max(t.adjustmentsCents, 0), 1);
+            const avail = Math.max(t.balanceCents - t.pendingCents, 0);
+            const parts = [
+              { label: "Paid out", cents: t.spentCents, color: "bg-plum" },
+              { label: "Waiting on review", cents: Math.min(t.pendingCents, Math.max(t.balanceCents, 0)), color: "bg-honey" },
+              { label: "Free to use", cents: avail, color: "bg-sage" },
+            ];
+            return (
+              <>
+                <div className="flex h-3 w-full overflow-hidden rounded-full bg-sand" aria-hidden>
+                  {parts.map((p) => p.cents > 0 && <div key={p.label} className={p.color} style={{ width: `${(p.cents / total) * 100}%` }} />)}
+                </div>
+                <ul className="mt-5 space-y-2.5 text-sm">
+                  {parts.map((p) => (
+                    <li key={p.label} className="flex items-center justify-between gap-4">
+                      <span className="flex items-center gap-2.5 text-ink-soft"><span className={`h-2.5 w-2.5 rounded-full ${p.color}`} />{p.label}</span>
+                      <span className="font-semibold">{formatCents(p.cents)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            );
+          })()}
+          {fund.goalCents > 0 && (
+            <p className="mt-5 pt-4 border-t border-sand text-sm text-ink-soft">
+              {Math.round((t.raisedCents / fund.goalCents) * 100)}% of your {formatCents(fund.goalCents, { whole: true })} goal
+            </p>
+          )}
+        </div>
+      </section>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
         <section>

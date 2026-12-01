@@ -6,8 +6,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="hidden md:flex flex-col justify-between bg-plum text-white p-12">
         <div className="[&_*]:!text-white"><Logo /></div>
         <div>
-          <p className="font-serif text-4xl leading-tight max-w-md">&ldquo;At 3 a.m. I can open the portal and see exactly where we stand. That peace of mind matters.&rdquo;</p>
-          <p className="mt-4 text-white/70 text-sm">What we want every family to be able to say</p>
+          <p className="font-serif text-4xl leading-tight max-w-md">Your family&rsquo;s fund, open whenever you need it.</p>
+          <p className="mt-4 text-white/70 leading-relaxed max-w-md">See every gift, send in invoices and follow each payment, even at 3 a.m.</p>
         </div>
         <p className="text-xs text-white/50">Rare Village Foundation · 501(c)(3)</p>
       </div>

@@ -92,7 +92,7 @@
   .input:focus { outline: none; border-color: var(--color-plum); box-shadow: 0 0 0 3px var(--color-plum-soft); }
   textarea.input { min-height: 7rem; line-height: 1.55; }
 
-  .eyebrow { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--color-coral-dark); }
+  .eyebrow { font-size: 0.9rem; font-weight: 600; color: var(--color-coral-dark); }
 
   .prose-story p { margin-bottom: 1.05em; line-height: 1.75; }
   .prose-story p:last-child { margin-bottom: 0; }

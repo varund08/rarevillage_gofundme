@@ -1,17 +1,23 @@
 import { cn } from "@/lib/utils";
 
-// Soft, warm placeholders until a family uploads a photo.
+// Until a family uploads a photo, show a quiet landscape: rolling hills with a
+// small village on them, echoing the Rare Village mark. Colors vary by name so
+// a page of placeholders doesn't look like one repeated tile.
 const PALETTES = [
-  ["#f6d9cc", "#e9a48d", "#d8664a"],
-  ["#e4dbee", "#b7a1cc", "#5a3e73"],
-  ["#dbe8dc", "#a9c5ad", "#5f8466"],
-  ["#f6e8c9", "#e4c27f", "#b7862c"],
+  { sky: "#fbeee6", sun: "#f3c9b6", far: "#ecd3c5", near: "#e2b9a6", house: "#d8664a" },
+  { sky: "#f1ecf6", sun: "#dccdea", far: "#ddd2e8", near: "#c9b8dc", house: "#5a3e73" },
+  { sky: "#edf3ec", sun: "#cfe0cf", far: "#d5e4d4", near: "#b9d0bb", house: "#5f8466" },
+  { sky: "#fbf3e2", sun: "#f1dcab", far: "#efe0bd", near: "#e3cc98", house: "#b7862c" },
 ];
 
 function hash(s: string) {
   let h = 0;
   for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return h;
+}
+
+function House({ x, y, s, color }: { x: number; y: number; s: number; color: string }) {
+  return <path d={`M${x} ${y} l${6 * s} ${-6 * s} l${6 * s} ${6 * s} v${8 * s} h${-12 * s} z`} fill={color} />;
 }
 
 export function FundCover({
@@ -25,28 +31,29 @@ export function FundCover({
   className?: string;
   rounded?: boolean;
 }) {
+  const radius = rounded && "rounded-[var(--radius-card)]";
   if (imageId) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={`/api/files/${imageId}`}
-        alt={`Photo for ${name}`}
-        className={cn("w-full object-cover bg-sand", rounded && "rounded-[var(--radius-card)]", className)}
-      />
+      <img src={`/api/files/${imageId}`} alt={`Photo for ${name}`} className={cn("w-full object-cover bg-sand", radius, className)} />
     );
   }
-  const [bg, mid, fg] = PALETTES[hash(name) % PALETTES.length];
-  const initial = name.trim()[0]?.toUpperCase() ?? "R";
+  const h = hash(name);
+  const p = PALETTES[h % PALETTES.length];
+  const shift = (h >> 3) % 120; // move the village along the hill
+  const sunX = 70 + ((h >> 7) % 260);
   return (
-    <div className={cn("relative w-full overflow-hidden", rounded && "rounded-[var(--radius-card)]", className)} style={{ background: bg }} aria-hidden>
-      <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
-        <circle cx="330" cy="40" r="120" fill={mid} opacity="0.45" />
-        <circle cx="60" cy="250" r="110" fill={mid} opacity="0.35" />
-        <path d="M0 210 C 90 170, 170 240, 260 200 S 400 190, 400 190 V260 H0 Z" fill={fg} opacity="0.18" />
+    <div className={cn("relative w-full overflow-hidden", radius, className)} style={{ background: p.sky }} aria-hidden>
+      <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full">
+        <circle cx={sunX} cy="78" r="34" fill={p.sun} />
+        <path d="M0 170 C 70 130, 150 140, 220 158 S 340 130, 400 150 V240 H0 Z" fill={p.far} />
+        <path d="M0 200 C 90 168, 180 178, 260 192 S 360 176, 400 186 V240 H0 Z" fill={p.near} />
+        <g opacity="0.85">
+          <House x={150 + shift} y={176} s={1.1} color={p.house} />
+          <House x={166 + shift} y={174} s={1.4} color={p.house} />
+          <House x={186 + shift} y={178} s={1} color={p.house} />
+        </g>
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center font-serif text-[5rem] italic" style={{ color: fg, opacity: 0.55 }}>
-        {initial}
-      </span>
     </div>
   );
 }
