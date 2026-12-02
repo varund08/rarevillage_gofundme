@@ -38,7 +38,7 @@ const NOTES = [
 
 async function main() {
   await db.$transaction([
-    db.auditLog.deleteMany(), db.storedFile.deleteMany(), db.ledgerEntry.deleteMany(), db.donation.deleteMany(),
+    db.auditLog.deleteMany(), db.emailLog.deleteMany(), db.coachMessage.deleteMany(), db.fundMessage.deleteMany(), db.storedFile.deleteMany(), db.ledgerEntry.deleteMany(), db.donation.deleteMany(),
     db.disbursement.deleteMany(), db.milestone.deleteMany(), db.fundUpdate.deleteMany(), db.application.deleteMany(),
     db.fundMember.deleteMany(), db.fund.deleteMany(), db.session.deleteMany(), db.loginAttempt.deleteMany(), db.user.deleteMany(),
   ]);
@@ -129,6 +129,12 @@ async function main() {
     }
 
     if (f.slug === "team-lily") {
+      await db.fundMessage.createMany({
+        data: [
+          { fundId: fund.id, senderName: "Carla Mendez", senderEmail: "carla.mendez@example.com", body: "I work at a biotech company with a matching gift program. Happy to submit Lily's fund. Is there anything special I should put in the form?", createdAt: daysAgo(1) },
+          { fundId: fund.id, senderName: "Pastor Dan Hughes", senderEmail: "dan.hughes@example.com", body: "Our congregation would love to hold a bake sale for Lily next month. Could we talk about how to send the money in?", createdAt: daysAgo(4), readAt: daysAgo(3) },
+        ],
+      });
       await db.fundUpdate.create({ data: { fundId: fund.id, title: "The study protocol is done", body: "Thanks to you, the research team finished the natural history study protocol this month. Next up: getting the first families enrolled.\n\nLily celebrated with an extra-long bath.", createdAt: daysAgo(12) } });
     }
   }

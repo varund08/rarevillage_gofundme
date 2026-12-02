@@ -31,6 +31,7 @@ model User {
 
   sessions      Session[]
   memberships   FundMember[]
+  coachMessages CoachMessage[]
   applications  Application[]
   disbursements Disbursement[] @relation("SubmittedBy")
   auditLogs     AuditLog[]
@@ -141,6 +142,8 @@ model Fund {
   updates       FundUpdate[]
   files         StoredFile[]
   application   Application?
+  messages      FundMessage[]
+  coachMessages CoachMessage[]
 }
 
 model FundMember {
@@ -176,6 +179,8 @@ model Donation {
   stripeSessionId   String?        @unique
   stripePaymentId   String?
   receiptNumber     String         @unique
+  /// When the receipt email last went out (null = never sent).
+  receiptSentAt     DateTime?
   createdAt         DateTime       @default(now())
   completedAt       DateTime?
 
@@ -293,4 +298,59 @@ model AuditLog {
   createdAt DateTime @default(now())
 
   @@index([entity, entityId])
+}
+
+/// A message a donor or visitor sent to a fund from its public page.
+/// The family's email is never shown publicly; they reply from their inbox.
+model FundMessage {
+  id          String    @id @default(cuid())
+  fundId      String
+  fund        Fund      @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  senderName  String
+  senderEmail String
+  body        String    @db.Text
+  readAt      DateTime?
+  ip          String?
+  createdAt   DateTime  @default(now())
+
+  @@index([fundId, createdAt])
+}
+
+enum EmailStatus {
+  SENT // handed to the email provider
+  LOGGED // no provider configured: recorded only (development / demo)
+  FAILED
+}
+
+/// Every email the app sends (or would send), for support and auditing.
+model EmailLog {
+  id         String      @id @default(cuid())
+  kind       String // receipt | fund_message | receipt_lookup
+  to         String
+  replyTo    String?
+  subject    String
+  text       String      @db.Text
+  html       String      @db.Text
+  status     EmailStatus
+  providerId String?
+  error      String?
+  donationId String?
+  createdAt  DateTime    @default(now())
+
+  @@index([to, createdAt])
+  @@index([donationId])
+}
+
+/// Fundraising coach conversation, one thread per family member per fund.
+model CoachMessage {
+  id        String   @id @default(cuid())
+  fundId    String
+  fund      Fund     @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      String // user | assistant
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([fundId, userId, createdAt])
 }

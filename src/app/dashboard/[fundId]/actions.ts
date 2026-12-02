@@ -181,3 +181,11 @@ export async function postUpdate(_prev: FormState, formData: FormData): Promise<
   revalidatePath(`/dashboard/${v.fundId}/milestones`);
   return { ok: true, message: "Update posted to your page." };
 }
+
+// ---------- Messages ----------
+
+export async function markMessageRead(fundId: string, messageId: string) {
+  await requireFundAccess(fundId);
+  await db.fundMessage.updateMany({ where: { id: messageId, fundId, readAt: null }, data: { readAt: new Date() } });
+  revalidatePath(`/dashboard/${fundId}`, "layout");
+}

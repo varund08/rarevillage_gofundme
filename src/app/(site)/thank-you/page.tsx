@@ -5,6 +5,7 @@ import { stripe } from "@/lib/stripe";
 import { completeDonation } from "@/lib/donations";
 import { formatCents } from "@/lib/money";
 import { formatDate } from "@/lib/utils";
+import { ResendButton } from "../receipts/ReceiptForms";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Thank you", robots: { index: false } };
@@ -57,6 +58,10 @@ export default async function ThankYou({ searchParams }: { searchParams: Promise
             Rare Village Foundation is a 501(c)(3) public charity. No goods or services were provided in exchange for this gift. Please keep
             this receipt for your tax records.
           </p>
+          <p className="mt-4 text-sm text-ink-soft">
+            {donation.receiptSentAt ? <>We also emailed this receipt to {donation.donorEmail}.</> : <>We&rsquo;re emailing this receipt to {donation.donorEmail}.</>}
+          </p>
+          <ResendButton sessionId={sessionId} />
         </div>
       )}
 

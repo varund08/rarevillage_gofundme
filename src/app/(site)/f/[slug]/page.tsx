@@ -10,6 +10,7 @@ import { FundCover } from "@/components/FundCover";
 import { RaisedLine } from "@/components/Progress";
 import { ShareButton } from "@/components/ShareButton";
 import { appUrl } from "@/lib/stripe";
+import { ContactForm } from "./ContactForm";
 
 export const dynamic = "force-dynamic";
 
@@ -192,6 +193,14 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
     </section>
   );
 
+  const contact = fund.status !== "CLOSED" && (
+    <section id="contact" className="scroll-mt-24">
+      <h2 className="text-2xl">Send a message</h2>
+      <p className="mt-1 mb-5 text-sm text-ink-soft">Have a question about {fund.name}, or want to offer help? Your message goes straight to the family.</p>
+      <div className="card p-5 md:p-6"><ContactForm fundId={fund.id} fundName={fund.name} /></div>
+    </section>
+  );
+
   const donateBox = (
     <aside className="card p-6 md:sticky md:top-24">
       <RaisedLine raised={totals.raisedCents} goal={fund.goalCents} donors={totals.donorCount} />
@@ -202,6 +211,9 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
           <p className="rounded-xl bg-sand px-4 py-3 text-sm text-ink-soft">This fund isn&rsquo;t accepting gifts right now.</p>
         )}
         <ShareButton url={pageUrl} title={fund.name} />
+        {fund.status !== "CLOSED" && (
+          <a href="#contact" className="block text-center text-sm font-semibold text-navy hover:underline pt-1">Contact this fund</a>
+        )}
       </div>
       <p className="mt-5 text-xs text-ink-faint leading-relaxed">
         Gifts are made to Rare Village Foundation, a 501(c)(3), for {fund.name}, and are tax-deductible as allowed by law.
@@ -226,7 +238,7 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
           </div>
           <div className="mt-8 md:hidden">{donateBox}</div>
           <div className="mt-12 grid gap-10 md:grid-cols-[1fr_300px]">
-            <div className="space-y-12">{story}{research}{milestones}{whereItGoes}{updates}{supporters}</div>
+            <div className="space-y-12">{story}{research}{milestones}{whereItGoes}{updates}{supporters}{contact}</div>
             <div className="hidden md:block">{donateBox}</div>
           </div>
         </div>
@@ -250,6 +262,7 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
               {whereItGoes}
               {updates}
               {supporters}
+              {contact}
             </div>
             <div className="hidden md:block">{donateBox}</div>
           </div>
@@ -275,6 +288,7 @@ export default async function FundPage({ params }: { params: Promise<{ slug: str
           {whereItGoes}
           {updates}
           {supporters}
+          {contact}
         </div>
         <div className="hidden md:block">{donateBox}</div>
       </div>

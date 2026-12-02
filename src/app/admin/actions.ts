@@ -176,3 +176,19 @@ export async function addMember(_prev: FormState, formData: FormData): Promise<F
   revalidatePath("/admin", "layout");
   return { ok: true, message: `${user.name} can now manage this fund.` };
 }
+
+// ---------- Messages & receipts ----------
+
+export async function adminMarkMessageRead(messageId: string) {
+  await requireAdmin();
+  await db.fundMessage.updateMany({ where: { id: messageId, readAt: null }, data: { readAt: new Date() } });
+  revalidatePath("/admin", "layout");
+}
+
+export async function adminResendReceipt(donationId: string) {
+  const admin = await requireAdmin();
+  const { sendReceipt } = await import("@/lib/receipts");
+  await sendReceipt(donationId);
+  await audit(admin.id, "receipt.resend", "Donation", donationId);
+  revalidatePath("/admin/gifts");
+}

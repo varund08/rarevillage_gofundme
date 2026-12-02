@@ -13,9 +13,11 @@ const STYLES: Record<string, string> = {
   PAUSED: "bg-honey-soft text-honey",
   CLOSED: "bg-sand text-ink-soft",
   DRAFT: "bg-sand text-ink-soft",
+  SENT: "bg-teal-soft text-teal",
+  LOGGED: "bg-navy-soft text-navy",
 };
 
-const LABELS: Record<string, string> = { SUBMITTED: "Awaiting review", SUCCEEDED: "Received" };
+const LABELS: Record<string, string> = { SUBMITTED: "Awaiting review", SUCCEEDED: "Received", LOGGED: "Logged (not sent)" };
 
 export function StatusPill({ status }: { status: string }) {
   return (

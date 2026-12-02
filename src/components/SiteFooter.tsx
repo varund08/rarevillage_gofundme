@@ -15,6 +15,7 @@ export function SiteFooter() {
           <p className="font-semibold">Give</p>
           <Link className="block text-ink-soft hover:text-ink" href="/funds">Find a family</Link>
           <Link className="block text-ink-soft hover:text-ink" href="/how-it-works">Where your gift goes</Link>
+          <Link className="block text-ink-soft hover:text-ink" href="/receipts">Find my receipts</Link>
         </div>
         <div className="text-sm space-y-2.5">
           <p className="font-semibold">Families</p>
